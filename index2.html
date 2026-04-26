@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Secret Box</title>
+    <style>
+        body {
+            background: #ffe5ec;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Security Box Style */
+        #security-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .heart-lock {
+            font-size: 50px;
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Final Love Section (Hidden at first) */
+        #love-section {
+            display: none;
+        }
+
+        h1 { color: #ff4d6d; font-size: 2.5rem; }
+        
+        .btn-group {
+            margin-top: 30px;
+            position: relative;
+            height: 100px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #yes-btn {
+            background: #ff4d6d;
+            color: white;
+            margin-right: 20px;
+        }
+
+        #no-btn {
+            background: #ccc;
+            color: #555;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="security-section">
+        <div class="heart-lock" onclick="unlockLove()">🔒❤️</div>
+        <h3>तुम्हारे लिए एक सीक्रेट मैसेज है...</h3>
+        <p>खोलने के लिए दिल पर टच करें</p>
+    </div>
+
+    <div id="love-section">
+        <h1 id="proposal-text">I Love You... ❤️</h1>
+        <p>क्या तुम हमेशा मेरे साथ रहोगी? </p>
+        
+        <div class="btn-group">
+            <button id="yes-btn" onclick="celebrate()">हाँ (Yes)</button>
+            <button id="no-btn" onmouseover="moveButton()">नहीं (No)</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. अनलॉक फंक्शन
+        function unlockLove() {
+            document.getElementById('security-section').style.display = 'none';
+            document.getElementById('love-section').style.display = 'block';
+            
+            // यहाँ आप उनका नाम बदल सकते हैं
+            let name = " my Dear  .. i love you  "; 
+            document.getElementById('proposal-text').innerText = name + ", I Love You! ❤️";
+        }
+
+        // 2. "No" बटन को भगाने वाला जावास्क्रिप्ट
+        function moveButton() {
+            const noBtn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // 3. "Yes" पर क्लिक करने के बाद का मैसेज
+        function celebrate() {
+            alert("I knew it! ❤️ तुम मेरी दुनिया हो। kya tum mujhe accept karogii.. ok buttom me click karo");
+            window.location.href = "index3.html"; // वापस पहले पेज पर भेजने के लिए
+        }
+    </script>
+</body>
+</html>
